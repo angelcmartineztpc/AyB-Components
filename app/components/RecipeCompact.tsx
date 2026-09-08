@@ -8,16 +8,44 @@ import Image from "next/image";
 import { IconClock, IconUser } from "@tabler/icons-react";
 import { Tag } from "./ui/Tag";
 
+/**
+ * Props para RecipeCompact
+ * 
+ * Configuración de tarjeta horizontal para listados de alta densidad y vistas divididas.
+ */
 interface RecipeCompactProps {
+  /** Ruta o URL de la fotografía miniatura del platillo (ej. "/images/wagyu-thumb.webp") */
   imageSrc: string;
+
+  /** Nombre del platillo o preparación */
   title: string;
+
+  /** Resumen descriptivo de la receta */
   description: string;
+
+  /** Tiempo estimado de preparación o cocción (ej. "35 min") */
   time: string;
+
+  /** Nombre del chef autor */
   chef: string;
+
+  /**
+   * Variante de estado visual para microinteracciones.
+   * @defaultValue "default"
+   */
   variant?: "default" | "hover";
+
+  /** Callback opcional al hacer clic para abrir el detalle de la receta */
   onClick?: () => void;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: tarjeta horizontal de alta densidad con proporción fija de 2 columnas.
+ * - Tokens y medidas de Figma: `w-[579px] h-[130px]` asegura encaje perfecto en el grid dividido de la pantalla.
+ * - Lógica defensiva: `w-32 h-24 shrink-0` protege la proporción 4:3 de la miniatura; `truncate` y `line-clamp-1` previenen desbordamientos.
+ * - Composición: reutiliza el átomo `Tag` en variante `ghost` para sincronizar metadatos de tiempo y autoría.
+ */
 export function RecipeCompact({
   imageSrc,
   title,

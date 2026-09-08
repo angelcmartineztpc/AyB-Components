@@ -6,13 +6,31 @@
 
 import React from "react";
 
+/**
+ * Props para Tag
+ * 
+ * Configuración de la insignia de metadatos o categoría.
+ */
 export interface TagProps {
+  /** Texto visible de la etiqueta (ej. "30 min", "Gordon Ramsay", "Carne") */
   text: string;
-  // Permite inyectar iconos de Tabler u otros SVG sin acoplar el componente a un paquete específico
+
+  /** Icono complementario opcional */
   icon?: React.ReactNode;
+
+  /**
+   * Variante visual de fondo y contraste.
+   * @defaultValue "default"
+   */
   variant?: "default" | "fillDefault" | "fill" | "onBackground" | "ghost";
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: átomo polimórfico de metadatos con 5 variantes especializadas (`default` para fotos, `fill` para alertas, `ghost` para pies de tarjeta).
+ * - Tokens y medidas de Figma: `h-6 px-2 rounded-full` (24px de alto) estandariza el chip; `font-gotham text-sm` mantiene la identidad tipográfica de la marca.
+ * - Composición: acepta `icon?: React.ReactNode` para acoplamiento cero con librerías específicas de iconos.
+ */
 export function Tag({ text, icon, variant = "default" }: TagProps) {
   const variantStyles = {
     // default: Fondo oscuro translúcido con desenfoque para garantizar contraste al flotar sobre fotos de platillos

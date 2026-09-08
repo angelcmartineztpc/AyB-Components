@@ -6,13 +6,37 @@
 
 import { IconCheck } from "@tabler/icons-react";
 
+/**
+ * Props para Pill
+ * 
+ * Configuración de chip selector para filtrado y categorización.
+ */
 interface PillProps {
+  /** Texto visible de la categoría o filtro (ej. "Entradas", "Sin Gluten") */
   text: string;
+
+  /**
+   * Variante visual de selección y estado.
+   * @defaultValue "default"
+   */
   variant?: "default" | "selected" | "selectedWithIcon";
+
+  /**
+   * Indica si se muestra el icono de verificación en modo selectedWithIcon.
+   * @defaultValue false
+   */
   showIcon?: boolean;
+
+  /** Callback opcional al hacer clic sobre la píldora */
   onClick?: () => void;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: chip selector con variantes de estado (`default`, `selected`, `selectedWithIcon`).
+ * - Tokens y medidas de Figma: `outline-1` en lugar de `border` previene layout shift al activarse; `gap-1` vs `gap-4` adapta el espaciado dinámicamente cuando hay icono.
+ * - Lógica condicional: el icono de check solo se evalúa si `variant === "selectedWithIcon" && showIcon`.
+ */
 export function Pill({
   text,
   variant = "default",

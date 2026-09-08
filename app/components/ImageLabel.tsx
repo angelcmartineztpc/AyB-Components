@@ -6,12 +6,33 @@
 
 import Image from "next/image";
 
+/**
+ * Props para ImageLabel
+ * 
+ * Interfaz orientada a contenido para renderizar un insumo o herramienta
+ * con imagen representativa y texto descriptivo.
+ */
 interface ImageLabelProps {
+  /** Ruta o URL de la imagen del ingrediente o utensilio (ej. "/images/wagyu.webp") */
   imageSrc: string;
+
+  /** Texto descriptivo o nombre del ingrediente/técnica (ej. "Wagyu Ribeye", "Cuchillo Chef") */
   text: string;
+
+  /**
+   * Texto alternativo para accesibilidad.
+   * Opcional: si se omite, se usa el valor de `text` como fallback.
+   */
   alt?: string;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: componente atómico puro basado en props de datos para máxima reusabilidad en listas y fichas.
+ * - Tokens y medidas de Figma: `size-14` (56px) con `rounded-[10px]` define la proporción cuadrada del recetario.
+ * - Lógica condicional: `alt ?? text` asegura que lectores de pantalla siempre tengan descripción accesible.
+ * - Composición: utiliza `next/image` con dimensiones fijas para evitar layout shift durante la carga.
+ */
 export function ImageLabel({ imageSrc, text, alt }: ImageLabelProps) {
   // Fallback de accesibilidad: si no se proporciona un alt explícito, utiliza el nombre visible del elemento
   const imageAlt = alt ?? text;
@@ -27,6 +48,7 @@ export function ImageLabel({ imageSrc, text, alt }: ImageLabelProps) {
 
   return (
     <div className={containerStyles}>
+      {/* Miniatura de imagen */}
       <Image
         src={imageSrc}
         alt={imageAlt}
@@ -35,8 +57,10 @@ export function ImageLabel({ imageSrc, text, alt }: ImageLabelProps) {
         height={56}
         className={imageStyles}
       />
+      {/* Etiqueta de texto */}
       <div className={labelStyles}>{text}</div>
     </div>
   );
 }
+
 

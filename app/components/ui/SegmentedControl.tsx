@@ -4,15 +4,36 @@
  * Utilizado para alternar entre "Pictogram" (presentación final) y "Mise in Place" (preparación previa).
  */
 
-// Tipo de unión exportado para sincronizar las opciones válidas con RecipeHero y vistas padre
+/**
+ * Modos de visualización válidos para la fotografía hero de la receta.
+ */
 export type SegmentOption = "pictogram" | "miseInPlace";
 
+/**
+ * Props para SegmentedControl
+ * 
+ * Configuración del control flotante de modos de fotografía.
+ */
 interface SegmentedControlProps {
+  /** Opción activa actual */
   value: SegmentOption;
+
+  /** Callback al seleccionar un modo de vista */
   onChange: (value: SegmentOption) => void;
+
+  /**
+   * Deshabilita la interacción (ej. cuando la receta no dispone de foto de Mise en Place).
+   * @defaultValue false
+   */
   disabled?: boolean;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: componente flotante controlado para alternar mutuamente entre modos de vista fotográfica.
+ * - Tokens y medidas de Figma: `bg-white/20 backdrop-blur-sm rounded-full` crea efecto glassmorphism legible sobre cualquier fondo fotográfico.
+ * - Accesibilidad y estados: la opción activa recibe fondo blanco sólido con `shadow-sm`; utiliza `role="group"` y `aria-pressed`.
+ */
 export function SegmentedControl({
   value,
   onChange,

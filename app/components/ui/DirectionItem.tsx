@@ -6,12 +6,31 @@
 
 import { Step } from "./Step";
 
+/**
+ * Props para DirectionItem
+ * 
+ * Configuración de fila de instrucción culinaria individual.
+ */
 interface DirectionItemProps {
+  /** Número ordinal o identificador del paso técnico (ej. 1, "2a") */
   stepNumber: number | string;
+
+  /** Texto explicativo detallado de la técnica o preparación */
   description: string;
+
+  /**
+   * Variante de estilo visual del indicador de paso.
+   * @defaultValue "default"
+   */
   variant?: "default" | "filled";
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: composición atómica que delega el círculo numérico al átomo `Step`.
+ * - Alineación óptica: `items-start` con `pt-1` en el texto compensa la altura de línea de 24px con el centro geométrico del círculo de 32px.
+ * - Composición: asegura coherencia visual sin duplicar estilos de radio o tokens de color del indicador.
+ */
 export function DirectionItem({
   stepNumber,
   description,

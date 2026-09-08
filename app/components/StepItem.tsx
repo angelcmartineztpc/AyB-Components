@@ -6,14 +6,34 @@
 
 import { IconCheck } from "@tabler/icons-react";
 
+/**
+ * Props para StepItem
+ * 
+ * Configuración de fila de paso operativo en el asistente de preparación culinaria.
+ */
 interface StepItemProps {
+  /** Instrucción técnica o descripción de la acción (ej. "Sellar la carne a fuego alto 3 min por lado") */
   text: string;
+
+  /**
+   * Número ordinal o identificador del paso en la secuencia.
+   * @defaultValue 1
+   */
   stepNumber?: number | string;
 
-  // Modela el ciclo de vida del paso como máquina de estados mutuamente excluyentes (evita colisiones booleanas)
+  /**
+   * Estado del ciclo de vida del paso en la preparación.
+   * @defaultValue "default"
+   */
   variant?: "default" | "active" | "finished";
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: máquina de estados mutuamente excluyentes (`variant`) para evitar colisiones booleanas (ej. estar activo y finalizado a la vez).
+ * - Tokens y medidas de Figma: `w-[354px]` fija el ancho exacto del panel lateral; `size-8 rounded-full flex-shrink-0` protege el círculo indicador contra deformaciones.
+ * - Jerarquía y feedback: en estado `active`, el fondo `bg-slate-500` con texto blanco enfoca al cocinero; en `finished`, el número se reemplaza por `IconCheck` blanco sobre fondo oscuro.
+ */
 export function StepItem({
   text,
   stepNumber = 1,

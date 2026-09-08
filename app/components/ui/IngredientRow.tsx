@@ -6,16 +6,44 @@
 
 import Image from "next/image";
 
+/**
+ * Props para IngredientRow
+ * 
+ * Configuración de fila de desglose de materia prima en la tabla de ingredientes.
+ */
 interface IngredientRowProps {
+  /** Cantidad o gramaje con unidad (ej. "200 g", "2 uds", 150) */
   quantity: string | number;
+
+  /** Nombre de la materia prima o ingrediente */
   name: string;
+
+  /** Ruta o URL de la fotografía miniatura del ingrediente */
   imageSrc?: string;
+
+  /** Técnica o proceso aplicado al ingrediente (ej. "Blanqueado", "Salteado") */
   process?: string;
+
+  /** Tipo o técnica de corte requerido (ej. "Brunoise", "Juliana") */
   cutType?: string;
+
+  /**
+   * Indica si el ingrediente es una subreceta navegable con ficha propia.
+   * @defaultValue false
+   */
   isSubrecipe?: boolean;
+
+  /** Callback ejecutado al pulsar sobre el nombre cuando es una subreceta */
   onNameClick?: () => void;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: fila de tabla desacoplada basada en flexbox con anchos fijos sincronizados con `TableHeader`.
+ * - Tokens y medidas de Figma: `size-12` (48px) con `rounded-[10px]` para miniaturas; anchos `w-28` y `w-64` mantienen alineación de columnas.
+ * - Jerarquía y enlaces: si `isSubrecipe` es true, aplica `text-[#254d6e]` y `hover:underline` para indicar affordance de navegación.
+ * - Valores vacíos: muestra guion `—` con `text-[#bfbfbf]` para evitar huecos en blanco sin saturar visualmente.
+ */
 export function IngredientRow({
   quantity,
   name,

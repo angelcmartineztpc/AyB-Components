@@ -6,15 +6,32 @@
 
 import { IconSearch, IconX } from "@tabler/icons-react";
 
+/**
+ * Props para SearchBar
+ * 
+ * Componente controlado que delega el estado y la sincronización de filtros al componente padre.
+ */
 interface SearchBarProps {
-  // Componente controlado: delega el estado al componente padre para ejecutar búsquedas y filtrados dinámicos
+  /** Valor de texto actual de la búsqueda en curso */
   value: string;
+
+  /** Callback ejecutado en cada pulsación de tecla para actualizar la consulta */
   onChange: (value: string) => void;
 
-  // Placeholder configurable para reutilizar la barra en diferentes secciones (recetas, manuales o inventario)
+  /**
+   * Texto de ayuda cuando el campo está vacío.
+   * @defaultValue "Search recipes, properties, chefs..."
+   */
   placeholder?: string;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: componente controlado puro que delega el estado para búsquedas reactivas inmediatas.
+ * - Tokens y medidas de Figma: `h-9 px-4 bg-gray-100 rounded-lg` proporciona una altura compacta (36px) con fondo neutro de baja saturación.
+ * - Lógica defensiva: `shrink-0` en los iconos previene deformación al comprimirse el contenedor; `min-w-0` en el input evita desbordamientos en layouts flexbox.
+ * - UX condicional: el botón de borrado (`IconX`) solo se renderiza si `value` contiene texto, evitando ruido visual cuando el campo está inactivo.
+ */
 export function SearchBar({
   value,
   onChange,

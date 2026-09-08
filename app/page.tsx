@@ -24,6 +24,7 @@ import { DirectionItem } from "./components/ui/DirectionItem";
 import { ModalRecipe, ModalRecipeStep } from "./components/ModalRecipe";
 import { ViewProductionButton } from "./components/ui/ViewProductionButton";
 import { Sidebar } from "./components/Sidebar";
+import { GallerySection } from "./components/GallerySection";
 
 // Mock de datos para la receta
 const mockRecipe = {
@@ -196,7 +197,10 @@ export default function Home() {
           {/* RecipeHero — Hero image con toggle Pictogram/Mise en Place */}
           <div className="mt-10">
             <RecipeHero
-              recipe={mockRecipe}
+              recipe={{
+                title: mockRecipe.title,
+                miseEnPlaceImage: mockRecipe.miseEnPlaceImage,
+              }}
               heroTab={heroTab}
               onHeroTabChange={setHeroTab}
               hasMise={hasMise}
@@ -227,6 +231,23 @@ export default function Home() {
           logoSrc="/images/TGB.webp"
           activeItem="Manuals"
           onNavigate={(item) => console.log("Navegando a:", item)}
+        />
+        <GallerySection 
+        images={[
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+          "/images/Signature-Wagyu-Ribeye.webp",
+        ]}
+        totalCount={8}
+        onShowMore={() => console.log("Cargar mas imagenes")}
+        title="Gallery" 
         />
       </div>
     </div>

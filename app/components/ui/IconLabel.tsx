@@ -6,12 +6,34 @@
 
 import { Icon } from "@tabler/icons-react";
 
+/**
+ * Props para IconLabel
+ * 
+ * Configuración de pestaña selectora para navegación y filtrado.
+ */
 interface IconLabelProps {
+  /** Nombre visible de la categoría o pestaña (ej. "Entradas", "Platos Fuertes") */
   text: string;
+
+  /**
+   * Controla la visualización del icono complementario.
+   * @defaultValue true
+   */
   showIcon?: boolean;
+
+  /**
+   * Estado visual de la pestaña.
+   * @defaultValue "default"
+   */
   variant?: "default" | "hover" | "active";
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: máquina de estados mutuamente excluyentes (`variant`) para evitar solapamiento entre hover y active.
+ * - Tokens y medidas de Figma: `border-b-2 border-[#102137]` destaca la pestaña activa con el color de acento principal.
+ * - Flexibilidad: padding compacto `px-3 py-2` diseñado para listas desplazables horizontalmente en tablets y móviles.
+ */
 export function IconLabel({
   text,
   showIcon = true,

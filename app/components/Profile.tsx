@@ -6,14 +6,34 @@
 
 import Image from "next/image";
 
+/**
+ * Props para Profile
+ * 
+ * Configuración del componente de perfil de usuario o autor de receta.
+ */
 interface ProfileProps {
+  /** Ruta o URL del avatar fotográfico del chef/usuario (ej. "/avatars/chef-ramsay.webp") */
   avatarSrc: string;
+
+  /** Nombre completo del usuario o chef (ej. "Gordon Ramsay") */
   name: string;
+
+  /** Rol, cargo culinario o rango en cocina (ej. "Executive Chef", "Sous Chef") */
   role: string;
 
+  /**
+   * Variante visual de interacción.
+   * @defaultValue "default"
+   */
   variant?: "default" | "hover";
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: átomo informativo de autoría con variante para microinteracciones (`default` vs `hover`).
+ * - Tokens y medidas de Figma: `w-[156.984px]` con `w-24` en el contenedor de texto asegura ajuste exacto en la barra lateral.
+ * - Jerarquía visual: `size-8 rounded-full` alinea el avatar con las 2 líneas de texto (`name` en `text-sm font-medium`, `role` en `text-xs text-gray-500`).
+ */
 export function Profile({
   avatarSrc,
   name,

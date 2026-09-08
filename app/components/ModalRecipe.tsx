@@ -1,29 +1,49 @@
-"use client";
-
 /**
  * ModalRecipe
- * Modal de pasos de producción con paginación.
- * Muestra una página a la vez (8 pasos por página), con grilla de tarjetas,
- * badge numerado global y navegación entre páginas.
+ * Modal interactivo para visualizar los pasos detallados de producción y preparación de recetas en grilla paginada (8 por página).
+ * Incluye numeración secuencial global, navegación paginada y confirmación al completar el proceso.
  */
+
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import { IconX } from "@tabler/icons-react";
 import { Button } from "./ui/Button";
 
-// 8 pasos por página = grilla de 2 filas × 4 columnas, tal como en el diseño
+// 8 pasos por página = grilla de 2 filas × 4 columnas, tal como en el diseño de Figma
 const PAGE_SIZE = 8;
 
+/**
+ * Representa un paso individual de producción o preparación culinaria.
+ */
 export type ModalRecipeStep = {
+  /** Ruta o URL de la fotografía del paso técnico (ej. "/images/prep-step-1.webp") */
   src: string;
+
+  /** Explicación o instrucción operativa del paso (ej. "Cortar la carne en medallones de 2 cm") */
   caption: string;
 };
 
+/**
+ * Props para ModalRecipe
+ * 
+ * Configuración del modal de producción paginado para guiar la ejecución de la receta.
+ */
 interface ModalRecipeProps {
+  /** Lista completa de pasos secuenciales a paginar */
   steps: ModalRecipeStep[];
+
+  /**
+   * Título principal del modal.
+   * @defaultValue "Producción"
+   */
   title?: string;
+
+  /** Callback al pulsar cerrar o presionar el fondo oscuro */
   onClose: () => void;
+
+  /** Callback opcional ejecutado al finalizar todos los pasos en la última página */
   onComplete?: () => void;
 }
 
@@ -38,6 +58,14 @@ function StepBadge({ n }: { n: number }) {
   );
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: modal de flujo guiado que pagina colecciones largas en bloques de 8 items (2 filas × 4 columnas) para evitar sobrecarga cognitiva en cocina.
+ * - Tokens y medidas de Figma: `rounded-[28px]`, `bg-white/72 backdrop-blur-2xl` y sombra multicapa generan efecto frosted glass premium.
+ * - Lógica condicional: `isLastPage` cambia la etiqueta y acción del botón principal de "Siguiente" a "Completar"; `isFirstPage` alterna entre "Cerrar" y "Anterior".
+ * - Compatibilidad: incluye `WebkitBackdropFilter` explícito para soporte en dispositivos Safari y iPad.
+ * - Composición: reutiliza el átomo `Button` con variantes `ghost` y `primary`.
+ */
 export function ModalRecipe({
   steps,
   title = "Producción",

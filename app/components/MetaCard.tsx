@@ -7,16 +7,31 @@
 import React from "react";
 import { Tag } from "./ui/Tag";
 
+/**
+ * Props para MetaCard
+ * 
+ * Configuración de tarjeta de indicador operativo para la barra de metadatos de recetas.
+ */
 interface MetaCardProps {
-  // Texto de la categoría o unidad (ej. "Yield", "Prep Time")
+  /** Etiqueta de la categoría o concepto operativo (ej. "Yield", "Prep Time", "Portion") */
   tagText: string;
-  // Valor destacado principal (ej. "8 pieces", "45 min")
+
+  /** Valor principal o cifra técnica destacada (ej. "8 pieces", "45 min", "180 g") */
   text: string;
+
+  /** Icono complementario representativo del metadato (ej. icono de reloj o báscula) */
   tagIcon?: React.ReactNode;
-  // Permite al contenedor padre ajustar espaciados o anchos dentro de un grid o flexbox
+
+  /** Clases CSS adicionales para alinear en grilla o panel padre */
   className?: string;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: tarjeta informativa vertical compuesta que reutiliza el átomo `Tag` en variante `ghost`.
+ * - Jerarquía visual: `Tag` ghost proporciona contexto suave arriba mientras `font-gotham font-semibold` destaca el valor numérico abajo.
+ * - Composición: delega el renderizado de iconos y badges a `ui/Tag` para mantener consistencia tipográfica.
+ */
 export function MetaCard({
   tagText,
   text,

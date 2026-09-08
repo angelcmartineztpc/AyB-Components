@@ -8,16 +8,44 @@ import Image from "next/image";
 import { IconClock, IconChefHat } from "@tabler/icons-react";
 import { Tag } from "./ui/Tag";
 
+/**
+ * Props para RecipeCard
+ * 
+ * Configuración de tarjeta de receta para catálogos y vistas de exploración.
+ */
 interface RecipeCardProps {
+  /** Nombre del platillo o preparación (ej. "Wagyu A5 con Puré de Trufa") */
   title: string;
+
+  /** Resumen o descripción de la receta */
   description: string;
+
+  /** Ruta o URL de la fotografía del platillo (ej. "/images/wagyu.webp") */
   imageUrl: string;
+
+  /** Categorías, etiquetas o alérgenos a mostrar flotando sobre la foto (ej. ["Carne", "Gluten Free"]) */
   tags: string[];
+
+  /** Tiempo estimado de preparación o cocción (ej. "45 min") */
   time: string;
+
+  /** Nombre del chef autor de la receta (ej. "Gordon Ramsay") */
   chef: string;
+
+  /**
+   * Variante de estado visual para microinteracciones.
+   * @defaultValue "default"
+   */
   variant?: "default" | "hover";
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: tarjeta de presentación en cuadrícula vertical (288px) con soporte de variantes para hover.
+ * - Tokens y medidas de Figma: `w-72 min-w-72` y `rounded-3xl` fijan la proporción; `outline-1 outline-black/10` delimita sin alterar el box-model.
+ * - Composición: reutiliza el átomo `Tag` en variante `default` (flotante oscuro translúcido) y `ghost` (pie de tarjeta con iconos).
+ * - Lógica defensiva: `line-clamp-2` garantiza que descripciones largas no desalineen las tarjetas vecinas en la cuadrícula.
+ */
 export function RecipeCard({
   title,
   description,

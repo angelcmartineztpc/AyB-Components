@@ -8,12 +8,26 @@ import { TableHeader } from "@/app/components/ui/TableHeader";
 import { IngredientRow } from "@/app/components/ui/IngredientRow";
 import { Ingredient, TableColumn } from "@/types/ingredient";
 
+/**
+ * Props para CustomTable
+ * 
+ * Configuración del módulo de desglose de ingredientes y materias primas.
+ */
 interface CustomTableProps {
+  /** Lista de ingredientes con cantidades, procesos y tipos de corte */
   ingredients: Ingredient[];
-  // Callback para navegar a la ficha técnica de una subreceta cuando el usuario hace clic en su nombre
+
+  /** Callback para navegar a la ficha técnica de una subreceta cuando el usuario hace clic en su nombre */
   onSubrecipeClick?: (ingredientId: string) => void;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: orquestador de módulo compuesto que desacopla la definición de columnas y coordina átomos `TableHeader` e `IngredientRow`.
+ * - Tokens y sincronización: centraliza anchos de columna (`w-28`, `w-64`) para garantizar alineación milimétrica entre cabecera y filas.
+ * - Inmutabilidad: realiza copia superficial `[...ingredients]` antes de ordenar por `sortOrder` para no mutar el estado exterior.
+ * - Navegación condicional: vincula `onNameClick` solo cuando `ingredient.isSubrecipe` es verdadero, activando el estilo de enlace navegable.
+ */
 export function CustomTable({
   ingredients,
   onSubrecipeClick,

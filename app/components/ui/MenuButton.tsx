@@ -1,10 +1,39 @@
+/**
+ * MenuButton
+ * Botón vertical de navegación con icono y texto para la barra lateral (Sidebar).
+ * Gestiona el estado de activación visual con fondo corporativo e inversión de contraste.
+ */
+
+import React from "react";
+
+/**
+ * Props para MenuButton
+ * 
+ * Configuración de botón de elemento de navegación lateral.
+ */
 interface MenuButtonProps {
+  /** Etiqueta de texto de la sección o ruta (ej. "Manuals", "Manager") */
   text: string;
+
+  /** Elemento o icono representativo de la opción */
   icon?: React.ReactNode;
+
+  /**
+   * Indica si la ruta correspondiente se encuentra activa.
+   * @defaultValue false
+   */
   isActive?: boolean;
+
+  /** Callback ejecutado al pulsar el botón de navegación */
   onClick?: () => void;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: botón vertical de navegación táctil optimizado para dashboards y paneles laterales.
+ * - Tokens y medidas de Figma: `w-31.25` (125px) con radio `rounded-[14px]` y padding `p-3` crea un target táctil ergonómico.
+ * - Inversión de contraste: en estado activo conmuta a fondo `#102137` con texto e icono en blanco puro para máxima notoriedad visual.
+ */
 export function MenuButton({
   text,
   icon,

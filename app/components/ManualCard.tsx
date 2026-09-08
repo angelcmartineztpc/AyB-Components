@@ -7,14 +7,35 @@
 import { IconFileDescription, IconMapPin } from "@tabler/icons-react";
 import Image from "next/image";
 
+/**
+ * Props para ManualCard
+ * 
+ * Configuración visual de la tarjeta de manual o recetario de sede.
+ */
 interface ManualCardProps {
+  /** URL o ruta de la fotografía de portada del restaurante/manual (ej. "/images/TGB.webp") */
   imageUrl: string;
+
+  /** Fecha formateada de la última revisión del manual (ej. "15, Sep, 2026") */
   lastUpdate: string;
+
+  /** Texto con la cantidad de recetas incluidas (ej. "50 recipes") */
   recipeCount: string;
+
+  /** Nombre del restaurante o sede culinaria (ej. "Grand Palace") */
   restaurantName: string;
+
+  /** Callback opcional al hacer clic sobre la tarjeta para abrir el recetario */
   onClick?: () => void;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: tarjeta interactiva como disparador de navegación (link/button affordance).
+ * - Tokens y medidas de Figma: `h-[214px] min-w-[280px]` con radio `rounded-[24px]` fijan el aspecto de portada.
+ * - UX visual: combina degradado al 55% con máscara de desenfoque progresivo (`backdropFilter: blur(14px)` + `maskImage`) para legibilidad sin cortes duros.
+ * - Lógica defensiva: `min-w-0` y `truncate` evitan que nombres extensos de sedes rompan la alineación de metadatos.
+ */
 export function ManualCard({
   imageUrl,
   lastUpdate,

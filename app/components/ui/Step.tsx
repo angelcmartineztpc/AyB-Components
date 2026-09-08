@@ -6,11 +6,27 @@
 
 import { Icon } from "@tabler/icons-react";
 
+/**
+ * Props para Step
+ * 
+ * Configuración del indicador numérico circular.
+ */
 interface StepProps {
+  /** Cifra ordinal o texto del paso (ej. "1", "2", "3") */
   text: string;
+
+  /**
+   * Variante visual del indicador.
+   * @defaultValue "default"
+   */
   variant?: "default" | "filled";
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: átomo circular reutilizable en listas de pasos (`DirectionItem`, `StepItem`).
+ * - Tokens y medidas de Figma: `w-8 h-8 rounded-full` (32px) fija la proporción; `#F4F3F3` define el estado neutro y `#102137` el paso activo/destacado.
+ */
 export function Step({ text, variant = "default" }: StepProps) {
   // w-8 h-8 (32px) y rounded-full: Dimensión estándar de Figma para nodos numéricos en recetas
   const variantStyles = {
