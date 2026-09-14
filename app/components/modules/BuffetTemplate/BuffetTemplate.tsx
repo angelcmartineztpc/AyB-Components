@@ -1,3 +1,9 @@
+/**
+ * BuffetTemplate
+ * Módulo de plantilla para la gestión y visualización de planos de buffet interactivos.
+ * Orquesta la cabecera con metadatos y acciones, selectores de día/comida, el lienzo táctil (BuffetCanvas) y el panel lateral de recetas (BuffetDrawer).
+ */
+
 import Link from "next/link";
 import {
   IconChevronLeft,
@@ -14,14 +20,35 @@ import { useBuffetState } from "./useBuffetState";
 import { DAYS, MEALS, type BuffetWithRecipes } from "@/types/buffet";
 import next from "next";
 
+/**
+ * Props para BuffetTemplate
+ * 
+ * Configuración de la vista de buffet con estaciones, recetas y acciones de edición.
+ */
 interface BuffetTemplateProps {
+  /** Modelo de buffet completo hidratado con sus estaciones y recetas resueltas */
   buffet: BuffetWithRecipes;
+
+  /** Ruta de retorno al listado anterior (ej. "/buffets") */
   backHref: string;
+
+  /** Callback al seleccionar una receta para abrir su ficha técnica detallada */
   onOpenRecipe: (recipeId: string) => void;
+
+  /** Callback opcional para disparar la edición del plano o metadatos del buffet */
   onEdit?: () => void;
+
+  /** Callback opcional para confirmar y ejecutar la eliminación del buffet */
   onDelete?: () => void;
 }
 
+/**
+ * Decisiones clave:
+ * - Patrón: vista compuesta que orquesta estado local encapsulado en `useBuffetState`, lienzo interactivo (`BuffetCanvas`) y panel lateral (`BuffetDrawer`).
+ * - Layout fluido: `h-full flex flex-col` con `flex-1 min-h-0 flex` en el área de trabajo previene desbordamientos de página y permite scroll independiente en el cajón.
+ * - Despliegues contextuales: dropdowns accesibles con `aria-expanded` para selección de día y ordenamiento de recetas.
+ * - Composición atómica: reutiliza `Pill` para el selector de turnos (`MEALS`), `IconChevronLeft` para navegación y botones de acción estándar (`IconPencil`, `IconTrash`).
+ */
 export function BuffetTemplate({
   buffet,
   backHref,
@@ -48,6 +75,7 @@ export function BuffetTemplate({
 
   return (
     <div className="h-full flex flex-col">
+      {/* Cabecera superior: navegación atrás, metadatos y acciones */}
       <div className="px-6 py-4 border-b border-black/10 flex items-center gap-4">
         <Link
           href={backHref}
@@ -57,6 +85,7 @@ export function BuffetTemplate({
           <IconChevronLeft size={24} />
         </Link>
 
+        {/* Metadatos del buffet */}
         <div className="flex-1 flex flex-col">
           <h1 className="text-2xl font-semibold text-neutral-950 leading-8 tracking-tight">
             {buffet.title}
@@ -66,6 +95,7 @@ export function BuffetTemplate({
           </p>
         </div>
 
+        {/* Botones de acción contextual */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -86,7 +116,9 @@ export function BuffetTemplate({
         </div>
       </div>
 
+      {/* Barra de filtros: selector de día de la semana y turno de comida */}
       <div className="px-6 py-4 border-b border-black/10 flex items-center gap-4">
+        {/* Selector desplegable de día */}
         <div className="relative">
           <button
             type="button"
@@ -120,6 +152,7 @@ export function BuffetTemplate({
           )}
         </div>
 
+        {/* Selector de turno de comida */}
         <div className="flex items-center gap-2>">
           {MEALS.map((m) => (
             <Pill
@@ -132,7 +165,9 @@ export function BuffetTemplate({
         </div>
       </div>
 
+      {/* Área principal de trabajo: lienzo del buffet y panel lateral */}
       <div className="flex-1 min-h-0 flex">
+        {/* Lienzo interactivo con pines de estaciones */}
         <BuffetCanvas
           mapImage={buffet.mapImage}
           stations={buffet.stations}
@@ -141,6 +176,7 @@ export function BuffetTemplate({
           onOpenRecipe={onOpenRecipe}
         />
 
+        {/* Cajón lateral de recetas de la estación activa */}
         {activeStation && (
           <BuffetDrawer
             stationLabel={activeStation.label}

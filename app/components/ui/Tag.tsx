@@ -53,7 +53,10 @@ export function Tag({ text, icon, variant = "default" }: TagProps) {
 
   return (
     <div className={`${baseStyles} ${variantClass}`}>
+      {/* Icono complementario opcional */}
       {icon && <span className="shrink-0 flex items-center">{icon}</span>}
+
+      {/* Etiqueta de texto tipográfica */}
       {/* font-gotham: Aplica la tipografía de identidad del proyecto */}
       <span className="font-gotham text-sm font-normal leading-none">
         {text}

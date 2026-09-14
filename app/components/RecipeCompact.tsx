@@ -69,6 +69,7 @@ export function RecipeCompact({
 
   return (
     <div onClick={onClick} className={cardStyles} role="button" tabIndex={0}>
+      {/* Miniatura / Contenedor de imagen 4:3 */}
       {/* w-32 h-24 (4:3) y shrink-0 aseguran que la miniatura mantenga su aspecto sin ser comprimida por textos largos */}
       <div className="w-32 h-24 shrink-0">
         <Image
@@ -80,16 +81,20 @@ export function RecipeCompact({
         />
       </div>
 
+      {/* Contenedor de textos y metadatos */}
       <div className="flex-1 flex flex-col justify-start gap-1 min-w-0">
+        {/* Título de la receta */}
         <h3 className="text-lg font-semibold text-neutral-950 leading-7 truncate">
           {title}
         </h3>
 
+        {/* Descripción resumida */}
         {/* line-clamp-1 previene que descripciones largas desborden o rompan la altura fija de 130px */}
         <p className="text-sm text-gray-500 line-clamp-1">
           {description}
         </p>
 
+        {/* Metadatos: chips de tiempo y autor (renderizado condicional) */}
         {/* Reutiliza el átomo Tag (modo ghost) para estandarizar los metadatos de tiempo y chef */}
         <div className="flex gap-2 pt-0.5">
           {time && (

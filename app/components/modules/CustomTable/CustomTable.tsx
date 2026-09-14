@@ -47,8 +47,10 @@ export function CustomTable({
 
   return (
     <div className="w-full flex flex-col">
+      {/* Cabecera de columnas de la tabla */}
       <TableHeader columns={tableColumns} />
 
+      {/* Contenedor de filas de ingredientes / Elementos iterados */}
       <div>
         {sortedIngredients.length > 0 ? (
           sortedIngredients.map((ingredient) => (

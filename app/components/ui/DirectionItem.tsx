@@ -45,8 +45,11 @@ export function DirectionItem({
 
   return (
     <div className={baseStyles}>
+      {/* Indicador circular numérico de paso (átomo Step) */}
       {/* Reutiliza el átomo Step para garantizar el mismo radio, tamaño y color del indicador */}
       <Step text={String(stepNumber)} variant={variant} />
+
+      {/* Texto explicativo de la instrucción culinaria */}
       <div className={descriptionStyles}>{description}</div>
     </div>
   );

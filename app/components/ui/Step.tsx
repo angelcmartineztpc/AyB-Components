@@ -47,6 +47,7 @@ export function Step({ text, variant = "default" }: StepProps) {
 
   return (
     <button className={variantStyles[variant]}>
+      {/* Cifra ordinal o texto del paso */}
       <span className={`${textStyles[variant]} text-[14px] font-semibold`}>
         {text}
       </span>

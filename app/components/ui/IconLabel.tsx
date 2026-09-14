@@ -54,6 +54,7 @@ export function IconLabel({
 
   return (
     <button type="button" className={finalStyles}>
+      {/* Texto visible de la categoría o pestaña */}
       <span>{text}</span>
     </button>
   );

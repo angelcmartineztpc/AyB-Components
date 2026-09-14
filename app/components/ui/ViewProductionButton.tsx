@@ -37,9 +37,12 @@ export function ViewProductionButton({
 
   return (
     <button type="button" onClick={onClick} className={baseStyles}>
+      {/* Texto de llamada a la acción */}
       <span className="text-sm font-normal leading-5 text-slate-900">
         {text}
       </span>
+
+      {/* Flecha direccional indicadora de avance */}
       <IconArrowRight size={20} className="text-slate-900" strokeWidth={1.2} />
     </button>
   );

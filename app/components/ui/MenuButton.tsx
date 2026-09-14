@@ -53,9 +53,12 @@ export function MenuButton({
       // w-31.25 (125px) y rounded-[14px]: Dimensiones exactas de Figma para crear una cuadrícula táctil homogénea
       className={`flex flex-col items-center justify-center gap-2 rounded-[14px] p-3 transition-colors w-31.25 min-w-20 ${backgroundColor} ${textColor}`}
     >
+      {/* Icono de navegación contextual */}
       {icon && (
         <div className={`relative size-5 shrink-0 ${iconColor}`}>{icon}</div>
       )}
+
+      {/* Texto de la sección */}
       <span className="text-[14px] font-normal leading-5">{text}</span>
     </button>
   );

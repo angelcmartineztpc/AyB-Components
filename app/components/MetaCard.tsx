@@ -45,9 +45,11 @@ export function MetaCard({
   return (
     <div className={cardClasses}>
       {/* variant="ghost" reutiliza la alineación de Tag sin añadir fondos que saturen visualmente la tarjeta */}
+      {/* Insignia superior / Categoría operativa (Tag en modo ghost) */}
       <Tag text={tagText} icon={tagIcon} variant="ghost" />
 
       {/* font-gotham y font-semibold maximizan la legibilidad rápida de los valores operativos en la cocina */}
+      {/* Valor principal / Cifra técnica destacada */}
       <div className="font-gotham text-base font-semibold leading-6 text-start text-neutral-950">
         {text}
       </div>

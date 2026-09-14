@@ -68,7 +68,10 @@ export function Button({
       disabled={disabled}
       className={finalStyles}
     >
+      {/* Icono complementario opcional */}
       {StartIcon && <StartIcon size={16} />}
+
+      {/* Etiqueta de texto de la acción */}
       {text}
     </button>
   );

@@ -25,6 +25,7 @@ export function TableHeader({ columns }: TableHeaderProps) {
   // px-4 py-3 y border-b replican el padding exacto de IngredientRow para mantener la alineación vertical de las columnas
   return (
     <div className="flex border-b border-black/10 px-4 py-3 text-sm font-medium text-gray-500">
+      {/* Celdas de columnas dinámicas con ancho sincronizado */}
       {columns.map((column) => (
         <div key={column.label} className={column.width}>
           {column.label}
