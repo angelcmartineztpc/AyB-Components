@@ -88,6 +88,13 @@ const helpItems = [
 const NAV_ROUTES: Record<string, string> = {
   manuals: "/manuals",
   recipes: "/recipes",
+  buffets: "/buffets",
+};
+
+const ACTIVE_PREFIXES: Record<string, string[]> = {
+  manuals: ["/manuals"],
+  recipes: ["/recipes"],
+  buffets: ["/buffets"],
 }
 
 /**
@@ -108,10 +115,9 @@ export function Sidebar({
   const router = useRouter();
 
   // Comprueba si la ruta actual en el navegador coincide con alguno de los prefijos registrados
-  const routeMatch = Object.entries(NAV_ROUTES).find(([, href]) =>
-    pathname?.startsWith(href),
+  const routeMatch = Object.entries(ACTIVE_PREFIXES).find(([, prefixes]) =>
+    prefixes.some((prefix) => pathname?.startsWith(prefix))
   );
-
   // Prioriza la ruta detectada en la URL; si no hay coincidencia, recurre a la prop activeItem
   const resolvedActiveItem = routeMatch?.[0] ?? activeItem;
 
@@ -125,7 +131,7 @@ export function Sidebar({
   };
 
   return (
-    <div className="w-36 h-screen bg-white border-r border-black/10 flex flex-col">
+    <div className="w-36 h-full bg-white border-r border-black/10 flex flex-col">
       {/* Cabecera del Sidebar con Logo o Monograma */}
       <div className="h-16 px-2 border-b border-black/10 flex items-center justify-center shrink-0">
         {logoSrc ? (

@@ -24,4 +24,8 @@ export interface Recipe {
     steps: RecipeStep[];
     notes?: string;
     gallery?: string[];
+    /** Tiempo estimado de preparación o cocción en texto legible (ej. "35 min"). Opcional. */
+    time?: string;
+    /** Nombre del chef autor del platillo. Opcional. */
+    chef?: string;
 }

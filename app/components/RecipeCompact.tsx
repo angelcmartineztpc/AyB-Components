@@ -23,11 +23,11 @@ interface RecipeCompactProps {
   /** Resumen descriptivo de la receta */
   description: string;
 
-  /** Tiempo estimado de preparación o cocción (ej. "35 min") */
-  time: string;
+  /** Tiempo estimado de preparación o cocción (ej. "35 min"). Opcional: el chip solo se pinta si la receta lo declara */
+  time?: string;
 
-  /** Nombre del chef autor */
-  chef: string;
+  /** Nombre del chef autor. Opcional: el chip solo se pinta si la receta lo declara */
+  chef?: string;
 
   /**
    * Variante de estado visual para microinteracciones.
@@ -44,6 +44,7 @@ interface RecipeCompactProps {
  * - Patrón: tarjeta horizontal de alta densidad con proporción fija de 2 columnas.
  * - Tokens y medidas de Figma: `w-[579px] h-[130px]` asegura encaje perfecto en el grid dividido de la pantalla.
  * - Lógica defensiva: `w-32 h-24 shrink-0` protege la proporción 4:3 de la miniatura; `truncate` y `line-clamp-1` previenen desbordamientos.
+ * - Lógica condicional: `time` y `chef` son opcionales y se renderizan con `{exp && ...}` para evitar etiquetas Tag vacías en recetas sin esos metadatos.
  * - Composición: reutiliza el átomo `Tag` en variante `ghost` para sincronizar metadatos de tiempo y autoría.
  */
 export function RecipeCompact({
@@ -91,17 +92,21 @@ export function RecipeCompact({
 
         {/* Reutiliza el átomo Tag (modo ghost) para estandarizar los metadatos de tiempo y chef */}
         <div className="flex gap-2 pt-0.5">
-          <Tag
-            text={time}
-            variant="ghost"
-            icon={<IconClock size={14} className="text-gray-500" />}
-          />
+          {time && (
+            <Tag
+              text={time}
+              variant="ghost"
+              icon={<IconClock size={14} className="text-gray-500" />}
+            />
+          )}
 
-          <Tag
-            text={chef}
-            variant="ghost"
-            icon={<IconUser size={14} className="text-gray-500" />}
-          />
+          {chef && (
+            <Tag
+              text={chef}
+              variant="ghost"
+              icon={<IconUser size={14} className="text-gray-500" />}
+            />
+          )}
         </div>
       </div>
     </div>
