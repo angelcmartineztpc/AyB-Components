@@ -41,8 +41,8 @@ interface RecipeCompactProps {
 
 /**
  * Decisiones clave:
- * - Patrón: tarjeta horizontal de alta densidad con proporción fija de 2 columnas.
- * - Tokens y medidas de Figma: `w-[579px] h-[130px]` asegura encaje perfecto en el grid dividido de la pantalla.
+ * - Patrón: tarjeta horizontal de alta densidad para listados, cajones y vistas divididas.
+ * - Tokens y medidas de Figma: `w-full h-[130px]` adapta fluidamente la tarjeta al ancho de su contenedor padre (como `BuffetDrawer`) manteniendo la altura compacta estandarizada.
  * - Lógica defensiva: `w-32 h-24 shrink-0` protege la proporción 4:3 de la miniatura; `truncate` y `line-clamp-1` previenen desbordamientos.
  * - Lógica condicional: `time` y `chef` son opcionales y se renderizan con `{exp && ...}` para evitar etiquetas Tag vacías en recetas sin esos metadatos.
  * - Composición: reutiliza el átomo `Tag` en variante `ghost` para sincronizar metadatos de tiempo y autoría.
@@ -61,7 +61,7 @@ export function RecipeCompact({
     hover: "bg-zinc-100",
   };
 
-  // w-[579px] y h-[130px]: Proporción horizontal exacta de Figma para listas de 2 columnas o vistas divididas
+  // w-full y h-[130px]: Altura compacta fija de Figma con ancho 100% fluido para adaptarse a paneles laterales y cuadrículas
   const baseCardStyles =
     "flex w-full h-[130px] p-4 items-start gap-4 rounded-2xl border border-black/10 cursor-pointer transition-colors duration-200 hover:bg-zinc-100";
 
