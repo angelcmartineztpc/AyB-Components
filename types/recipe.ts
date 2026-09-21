@@ -52,6 +52,9 @@ export interface Recipe {
     /** Nombre comercial o técnico del platillo (ej. "Wagyu A5 con Puré de Trufa") */
     name: string;
 
+    /** Categoría normalizada, usada para filtrar el catálogo. */
+    category: "pasteleria" | "heladeria" | "panaderia";
+
     /** Etiqueta de la sección o categoría del menú (ej. "Carnes", "Pastelería") */
     categoryLabel: string;
 

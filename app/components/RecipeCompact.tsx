@@ -63,7 +63,7 @@ export function RecipeCompact({
 
   // w-[579px] y h-[130px]: Proporción horizontal exacta de Figma para listas de 2 columnas o vistas divididas
   const baseCardStyles =
-    "flex w-[579px] h-[130px] p-4 items-start gap-4 rounded-2xl border border-black/10 cursor-pointer transition-colors duration-200 hover:bg-zinc-100";
+    "flex w-full h-[130px] p-4 items-start gap-4 rounded-2xl border border-black/10 cursor-pointer transition-colors duration-200 hover:bg-zinc-100";
 
   const cardStyles = `${baseCardStyles} ${variantStyles[variant]}`;
 

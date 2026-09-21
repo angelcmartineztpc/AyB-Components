@@ -35,7 +35,6 @@ export const CATEGORIES: Category[] = [
     {id: "panaderia", label: "Panaderia"},
 ];
 
-/** "Sincronizadas de jamon y pavo" -> "sincronizadas-de-jamon-y-pavo" */
 /**
  * Convierte cualquier título de receta en una cadena amigable para la URL (slug).
  * Elimina acentos, mayúsculas y espacios reemplazándolos por guiones medios.
@@ -49,4 +48,5 @@ export function slugify(name: string): string {
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g,"")
         .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g,"");
 }

@@ -54,7 +54,7 @@ export function PinMaker({ label, active = false, onClick }: PinMakeProps) {
 
       {/* Flecha indicadora apuntando hacia la coordenada del mapa */}
       <svg width="16" height="12" viewBox="0 0 16 12" className="-mt-px">
-        <path d="M0 0H16L8 12L0 0Z" fill="B88F69" />
+        <path d="M0 0H16L8 12L0 0Z" fill="#B88F69" />
       </svg>
     </button>
   );

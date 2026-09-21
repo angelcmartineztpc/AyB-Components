@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * BuffetTemplate
  * Módulo de plantilla para la gestión y visualización de planos de buffet interactivos.
@@ -18,7 +20,6 @@ import { BuffetCanvas } from "./BuffetCanvas";
 import { BuffetDrawer } from "./BuffetDrawer";
 import { useBuffetState } from "./useBuffetState";
 import { DAYS, MEALS, type BuffetWithRecipes } from "@/types/buffet";
-import next from "next";
 
 /**
  * Props para BuffetTemplate
@@ -91,7 +92,7 @@ export function BuffetTemplate({
             {buffet.title}
           </h1>
           <p className="text-sm text-gray-500">
-            {buffet.restaurant} . {buffet.hotel}
+            {buffet.restaurant} · {buffet.hotel}
           </p>
         </div>
 
@@ -153,7 +154,7 @@ export function BuffetTemplate({
         </div>
 
         {/* Selector de turno de comida */}
-        <div className="flex items-center gap-2>">
+        <div className="flex items-center gap-2">
           {MEALS.map((m) => (
             <Pill
               key={m}
@@ -184,8 +185,8 @@ export function BuffetTemplate({
             sort={sort}
             isSortOpen={openDropdown === "sort"}
             onToggleSort={() => toggleDropdown("sort")}
-            onChangeSort={(next) => {
-              setSort(next);
+            onChangeSort={(nextSort) => {
+              setSort(nextSort);
               closeDropdowns();
             }}
             onOpenRecipe={onOpenRecipe}

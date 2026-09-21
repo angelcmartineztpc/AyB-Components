@@ -9,7 +9,6 @@ import {
   IconBook,
   IconSettings,
   IconBuilding,
-  IconUsers,
   IconHelpCircle,
   IconChefHat,
 } from "@tabler/icons-react";
@@ -100,14 +99,12 @@ const ACTIVE_PREFIXES: Record<string, string[]> = {
   manuals: ["/manuals"],
   recipes: ["/recipes"],
   buffets: ["/buffets"],
-}
 };
 
 /**
  * Decisiones clave:
  * - Patrón de enrutamiento: combina resolución automática por URL (`usePathname`) con navegación programática (`router.push`) y fallback a `activeItem`.
  * - Desacoplamiento de rutas: `NAV_ROUTES` centraliza los paths URL sin ensuciar los objetos de configuración de interfaz (`mainNavItems`).
- * - Tokens y medidas de Figma: `w-36` (144px) con `h-screen border-r border-black/10` estandariza el marco lateral del dashboard.
  * - Jerarquía activa: `ACTIVE_PREFIXES` asegura que vistas hijas (como fichas técnicas dentro de un manual o planos de buffet) mantengan el estado visual activo en el menú lateral.
  * - Tokens y medidas de Figma: `w-36` (144px) con `h-full border-r border-black/10` estandariza el marco lateral del dashboard adaptándose a la altura del contenedor padre flex.
  * - Composición: reutiliza el átomo `MenuButton` para estandarizar dimensiones táctiles (`w-31.25`) y estados activos (`#102137`).
